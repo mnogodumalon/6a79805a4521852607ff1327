@@ -18,6 +18,9 @@ import AusleiheDetailPage from '@/pages/AusleiheDetailPage';
 import ReparaturWartungPage from '@/pages/ReparaturWartungPage';
 import ReparaturWartungDetailPage from '@/pages/ReparaturWartungDetailPage';
 // <custom:imports>
+const IntentWerkzeugAusleihenPage = lazy(() => import('@/pages/intents/WerkzeugAusleihenPage'));
+const IntentWerkzeugRueckgabePage = lazy(() => import('@/pages/intents/WerkzeugRueckgabePage'));
+const IntentReparaturWartungAnlegenPage = lazy(() => import('@/pages/intents/ReparaturWartungAnlegenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -45,6 +48,9 @@ export default function App() {
                 <Route path="admin" element={<AdminPage />} />
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 {/* <custom:routes> */}
+                <Route path="intents/werkzeug-ausleihen" element={<Suspense fallback={null}><IntentWerkzeugAusleihenPage /></Suspense>} />
+                <Route path="intents/werkzeug-rueckgabe" element={<Suspense fallback={null}><IntentWerkzeugRueckgabePage /></Suspense>} />
+                <Route path="intents/reparatur-wartung-anlegen" element={<Suspense fallback={null}><IntentReparaturWartungAnlegenPage /></Suspense>} />
                 {/* </custom:routes> */}
               </Route>
             </Routes>
