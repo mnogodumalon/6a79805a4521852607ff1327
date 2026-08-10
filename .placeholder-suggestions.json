@@ -1,0 +1,42 @@
+{
+  "HandwerkerDialog.tsx": {
+    "vorname": "z. B. Max",
+    "nachname": "z. B. Müller",
+    "personalnummer": "z. B. PNR-001",
+    "abteilung": "z. B. Elektrik",
+    "telefon": "z. B. 030 12345678",
+    "email": "max.mueller@example.de"
+  },
+  "WerkzeugeDialog.tsx": {
+    "bezeichnung": "z. B. Digitales Multimeter",
+    "inventarnummer": "z. B. INV-2025-001",
+    "kategorie": "Wähle eine Kategorie",
+    "hersteller": "z. B. Fluke",
+    "modell": "z. B. 175",
+    "anschaffungsdatum": "Wann angeschafft?",
+    "status": "Aktueller Zustand?",
+    "bemerkungen_werkzeug": "Besonderheiten, Verschleiß, Mängel..."
+  },
+  "AusleiheDialog.tsx": {
+    "handwerker": "Welcher Handwerker?",
+    "werkzeug": "Welches Werkzeug?",
+    "ausleihdatum": "Wann ausgeliehen?",
+    "geplantes_rueckgabedatum": "Wann zurück?",
+    "tatsaechliches_rueckgabedatum": "Tatsächliche Rückgabe?",
+    "zustand_ausleihe": "Zustand beim Ausleihen?",
+    "zustand_rueckgabe": "Zustand bei Rückgabe?",
+    "bemerkungen_ausleihe": "Schäden, Besonderheiten..."
+  },
+  "ReparaturWartungDialog.tsx": {
+    "vorgangsart": "Wartung oder Reparatur?",
+    "werkzeug": "Welches Werkzeug?",
+    "handwerker": "Wer beauftragt?",
+    "startdatum": "Wann gestartet?",
+    "geplantes_enddatum": "Wann fertig?",
+    "tatsaechliches_enddatum": "Tatsächliches Ende?",
+    "beschreibung": "Was ist zu reparieren/warten? Fehler, Verschleiß, geplante Maßnahmen...",
+    "status_vorgang": "Aktueller Status?",
+    "kosten": "z. B. 45,50",
+    "bemerkungen_rw": "Zusätzliche Anmerkungen..."
+  }
+}
