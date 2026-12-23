@@ -4,6 +4,9 @@ import { extractRecordId } from '@/services/livingAppsService';
 import {
   RecordSection, RecordField, RecordRelation, RecordAttachments,
 } from '@/components/widgets/RecordView';
+import { t, appLabel, fieldLabel } from '@/i18n';
+import { usePermissions } from '@/lib/permissions';
+import { displayNameOf } from '@/lib/journey/rules';
 
 export interface ReparaturWartungDetailsProps {
   /** Der Record — enriched oder roh; alle Felder werden hier gerendert. */
@@ -25,38 +28,40 @@ export function ReparaturWartungDetails({
   handwerkerList,
   onOpenHandwerker,
 }: ReparaturWartungDetailsProps) {
+  // attachments are a write to this record — read-only without the platform right
+  const perms = usePermissions();
   const werkzeugTarget = werkzeugeList.find(r => r.record_id === extractRecordId(record.fields.werkzeug));
   const handwerkerTarget = handwerkerList.find(r => r.record_id === extractRecordId(record.fields.handwerker));
   return (
     <>
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Vorgangsart" value={record.fields.vorgangsart} format="pill" />
-        <RecordField label="Startdatum" value={record.fields.startdatum} format="date" />
-        <RecordField label="Geplantes Enddatum" value={record.fields.geplantes_enddatum} format="date" />
-        <RecordField label="Tatsächliches Enddatum" value={record.fields.tatsaechliches_enddatum} format="date" />
-        <RecordField label="Beschreibung" value={record.fields.beschreibung} format="longtext" className="md:col-span-2" />
-        <RecordField label="Status" value={record.fields.status_vorgang} format="pill" />
-        <RecordField label="Kosten (€)" value={record.fields.kosten} format="text" />
-        <RecordField label="Bemerkungen" value={record.fields.bemerkungen_rw} format="longtext" className="md:col-span-2" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('reparatur_wartung', 'vorgangsart')} value={record.fields.vorgangsart} format="pill" />
+        <RecordField label={fieldLabel('reparatur_wartung', 'startdatum')} value={record.fields.startdatum} format="date" />
+        <RecordField label={fieldLabel('reparatur_wartung', 'geplantes_enddatum')} value={record.fields.geplantes_enddatum} format="date" />
+        <RecordField label={fieldLabel('reparatur_wartung', 'tatsaechliches_enddatum')} value={record.fields.tatsaechliches_enddatum} format="date" />
+        <RecordField label={fieldLabel('reparatur_wartung', 'beschreibung')} value={record.fields.beschreibung} format="longtext" className="md:col-span-2" />
+        <RecordField label={fieldLabel('reparatur_wartung', 'status_vorgang')} value={record.fields.status_vorgang} format="pill" />
+        <RecordField label={fieldLabel('reparatur_wartung', 'kosten')} value={record.fields.kosten} format="text" />
+        <RecordField label={fieldLabel('reparatur_wartung', 'bemerkungen_rw')} value={record.fields.bemerkungen_rw} format="longtext" className="md:col-span-2" />
       </RecordSection>
 
       {/* N:1 — verknüpfte Records: IMMER klickbar, nie eine Text-Sackgasse. */}
-      <RecordSection title="Verknüpft" cols={2}>
+      <RecordSection title={t('relations')} cols={2}>
         <RecordRelation
-          label="Werkzeug"
-          name={werkzeugTarget?.fields.bezeichnung ?? '—'}
+          label={fieldLabel('reparatur_wartung', 'werkzeug')}
+          name={werkzeugTarget ? (displayNameOf('werkzeuge', werkzeugTarget.fields as Record<string, unknown>) || '—') : '—'}
           meta={[werkzeugTarget?.fields.inventarnummer, werkzeugTarget?.fields.hersteller].filter(Boolean).join(' · ') || undefined}
           onClick={werkzeugTarget && onOpenWerkzeuge ? () => onOpenWerkzeuge!(werkzeugTarget!) : undefined}
         />
         <RecordRelation
-          label="Beauftragender Handwerker"
-          name={handwerkerTarget?.fields.vorname ?? '—'}
+          label={fieldLabel('reparatur_wartung', 'handwerker')}
+          name={handwerkerTarget ? (displayNameOf('handwerker', handwerkerTarget.fields as Record<string, unknown>) || '—') : '—'}
           meta={[handwerkerTarget?.fields.telefon, handwerkerTarget?.fields.email].filter(Boolean).join(' · ') || undefined}
           onClick={handwerkerTarget && onOpenHandwerker ? () => onOpenHandwerker!(handwerkerTarget!) : undefined}
         />
       </RecordSection>
 
-      <RecordAttachments appId={APP_IDS.REPARATUR_WARTUNG} recordId={record.record_id} />
+      <RecordAttachments appId={APP_IDS.REPARATUR_WARTUNG} recordId={record.record_id} readOnly={!perms.canWrite('reparatur_wartung')} />
     </>
   );
 }

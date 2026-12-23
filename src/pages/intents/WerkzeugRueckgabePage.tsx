@@ -28,6 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { tx } from '@/i18n';
 
 const ZUSTAND_OPTIONS = LOOKUP_OPTIONS['ausleihe']?.['zustand_rueckgabe'] ?? [];
 
@@ -80,7 +81,7 @@ export default function WerkzeugRueckgabePage() {
       await fetchAll();
       setDone(true);
     } catch {
-      setSubmitError('Die Rückgabe konnte nicht gespeichert werden. Bitte erneut versuchen.');
+      setSubmitError(tx('Die Rückgabe konnte nicht gespeichert werden. Bitte erneut versuchen.'));
     } finally {
       setSubmitting(false);
     }
@@ -98,9 +99,9 @@ export default function WerkzeugRueckgabePage() {
 
   return (
     <IntentWizardShell
-      title="Werkzeug zurückgeben"
-      subtitle="Ausleihe abschließen und Werkzeug als verfügbar markieren"
-      steps={[{ label: 'Ausleihe wählen' }, { label: 'Rückgabe bestätigen' }]}
+      title={tx('Werkzeug zurückgeben')}
+      subtitle={tx('Ausleihe abschließen und Werkzeug als verfügbar markieren')}
+      steps={[{ label: tx('Ausleihe wählen') }, { label: tx('Rückgabe bestätigen') }]}
       currentStep={step}
       onStepChange={setStep}
       loading={loading}
@@ -112,12 +113,12 @@ export default function WerkzeugRueckgabePage() {
         <EntitySelectStep
           items={openAusleihen.map(a => ({
             id: a.record_id,
-            title: a.werkzeugName || 'Unbekanntes Werkzeug',
+            title: a.werkzeugName || tx('Unbekanntes Werkzeug'),
             subtitle: [
-              a.handwerkerName ? `Ausgeliehen von: ${a.handwerkerName}` : null,
-              a.fields.ausleihdatum ? `Seit: ${formatDate(a.fields.ausleihdatum)}` : null,
+              a.handwerkerName ? tx`Ausgeliehen von: ${a.handwerkerName}` : null,
+              a.fields.ausleihdatum ? tx`Seit: ${formatDate(a.fields.ausleihdatum)}` : null,
               a.fields.geplantes_rueckgabedatum
-                ? `Geplante Rückgabe: ${formatDate(a.fields.geplantes_rueckgabedatum)}`
+                ? tx`Geplante Rückgabe: ${formatDate(a.fields.geplantes_rueckgabedatum)}`
                 : null,
             ]
               .filter(Boolean)
@@ -128,11 +129,11 @@ export default function WerkzeugRueckgabePage() {
             icon: <IconTool size={20} className="text-primary" />,
           }))}
           onSelect={handleSelect}
-          searchPlaceholder="Nach Werkzeug oder Handwerker suchen …"
+          searchPlaceholder={tx('Nach Werkzeug oder Handwerker suchen …')}
           emptyText={
             openAusleihen.length === 0
-              ? 'Keine offenen Ausleihen vorhanden.'
-              : 'Keine Ausleihe gefunden.'
+              ? tx('Keine offenen Ausleihen vorhanden.')
+              : tx('Keine Ausleihe gefunden.')
           }
           emptyIcon={<IconTool size={32} className="text-muted-foreground" />}
         />
@@ -148,17 +149,17 @@ export default function WerkzeugRueckgabePage() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1 min-w-0">
                     <p className="font-semibold text-foreground truncate">
-                      {selectedAusleihe.werkzeugName || 'Unbekanntes Werkzeug'}
+                      {selectedAusleihe.werkzeugName || tx('Unbekanntes Werkzeug')}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      Ausgeliehen von:{' '}
+                      {tx('Ausgeliehen von:')}{' '}
                       <span className="text-foreground">
                         {selectedAusleihe.handwerkerName || '—'}
                       </span>
                     </p>
                     {selectedAusleihe.fields.ausleihdatum && (
                       <p className="text-sm text-muted-foreground">
-                        Ausleihdatum:{' '}
+                        {tx('Ausleihdatum:')}{' '}
                         <span className="text-foreground">
                           {formatDate(selectedAusleihe.fields.ausleihdatum)}
                         </span>
@@ -166,7 +167,7 @@ export default function WerkzeugRueckgabePage() {
                     )}
                     {selectedAusleihe.fields.geplantes_rueckgabedatum && (
                       <p className="text-sm text-muted-foreground">
-                        Geplante Rückgabe:{' '}
+                        {tx('Geplante Rückgabe:')}{' '}
                         <span className="text-foreground">
                           {formatDate(selectedAusleihe.fields.geplantes_rueckgabedatum)}
                         </span>
@@ -184,10 +185,10 @@ export default function WerkzeugRueckgabePage() {
 
               {/* Return form */}
               <div className="rounded-2xl border bg-card p-4 space-y-4">
-                <h3 className="font-semibold text-foreground">Rückgabedetails</h3>
+                <h3 className="font-semibold text-foreground">{tx('Rückgabedetails')}</h3>
 
                 <div className="space-y-2">
-                  <Label htmlFor="rueckgabedatum">Tatsächliches Rückgabedatum</Label>
+                  <Label htmlFor="rueckgabedatum">{tx('Tatsächliches Rückgabedatum')}</Label>
                   <Input
                     id="rueckgabedatum"
                     type="date"
@@ -197,16 +198,16 @@ export default function WerkzeugRueckgabePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="zustand">Zustand bei Rückgabe</Label>
+                  <Label htmlFor="zustand">{tx('Zustand bei Rückgabe')}</Label>
                   <Select
                     value={zustandKey || 'none'}
                     onValueChange={v => setZustandKey(v === 'none' ? '' : v)}
                   >
                     <SelectTrigger id="zustand">
-                      <SelectValue placeholder="Zustand wählen …" />
+                      <SelectValue placeholder={tx('Zustand wählen …')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="none">Kein Zustand angegeben</SelectItem>
+                      <SelectItem value="none">{tx('Kein Zustand angegeben')}</SelectItem>
                       {ZUSTAND_OPTIONS.map(opt => (
                         <SelectItem key={opt.key} value={opt.key}>
                           {opt.label}
@@ -217,12 +218,12 @@ export default function WerkzeugRueckgabePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="bemerkungen">Bemerkungen</Label>
+                  <Label htmlFor="bemerkungen">{tx('Bemerkungen')}</Label>
                   <Textarea
                     id="bemerkungen"
                     value={bemerkungen}
                     onChange={e => setBemerkungen(e.target.value)}
-                    placeholder="Optionale Hinweise zur Rückgabe …"
+                    placeholder={tx('Optionale Hinweise zur Rückgabe …')}
                     rows={3}
                   />
                 </div>
@@ -243,7 +244,7 @@ export default function WerkzeugRueckgabePage() {
                   className="flex items-center gap-2"
                 >
                   <IconArrowBack size={16} className="shrink-0" />
-                  Andere Ausleihe wählen
+                  {tx('Andere Ausleihe wählen')}
                 </Button>
                 <Button
                   onClick={handleSubmit}
@@ -251,7 +252,7 @@ export default function WerkzeugRueckgabePage() {
                   className="flex items-center gap-2"
                 >
                   <IconCheck size={16} className="shrink-0" />
-                  {submitting ? 'Wird gespeichert …' : 'Rückgabe abschließen'}
+                  {submitting ? tx('Wird gespeichert …') : tx('Rückgabe abschließen')}
                 </Button>
               </div>
             </>
@@ -259,10 +260,10 @@ export default function WerkzeugRueckgabePage() {
             /* Fallback if arriving on step 2 without a selection */
             <div className="text-center py-12 space-y-3">
               <p className="text-sm text-muted-foreground">
-                Dieser Schritt braucht eine Auswahl aus Schritt 1.
+                {tx('Dieser Schritt braucht eine Auswahl aus Schritt 1.')}
               </p>
               <Button variant="outline" onClick={() => setStep(1)}>
-                Neu starten
+                {tx('Neu starten')}
               </Button>
             </div>
           )}
@@ -278,17 +279,17 @@ export default function WerkzeugRueckgabePage() {
             </div>
           </div>
           <div className="space-y-1">
-            <h3 className="font-semibold text-foreground text-lg">Rückgabe erfolgreich</h3>
+            <h3 className="font-semibold text-foreground text-lg">{tx('Rückgabe erfolgreich')}</h3>
             <p className="text-sm text-muted-foreground">
-              {selectedAusleihe?.werkzeugName} wurde zurückgegeben und ist wieder verfügbar.
+              {selectedAusleihe?.werkzeugName} {tx('wurde zurückgegeben und ist wieder verfügbar.')}
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button variant="outline" onClick={handleReset}>
-              Weitere Rückgabe erfassen
+              {tx('Weitere Rückgabe erfassen')}
             </Button>
             <Button asChild>
-              <a href="#/">Zurück zum Dashboard</a>
+              <a href="#/">{tx('Zurück zum Dashboard')}</a>
             </Button>
           </div>
         </div>

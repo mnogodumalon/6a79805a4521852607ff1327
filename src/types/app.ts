@@ -1,7 +1,27 @@
+import { lookupLabel } from '@/i18n';
+
 // AUTOMATICALLY GENERATED TYPES - DO NOT EDIT
 
 export type LookupValue = { key: string; label: string };
+/** A raw record URL (applookup reference). NEVER render this directly
+ *  in JSX — it is a URL, not a display value. Show the enriched `*Name`
+ *  field or resolve it via the entity map instead. Assignable to/from
+ *  string everywhere; the `& {}` keeps the alias NAME visible in tsc
+ *  error messages (a plain primitive alias gets normalized away). */
+export type RecordUrl = string & {};
 export type GeoLocation = { lat: number; long: number; info?: string };
+/** A geo value as the REST API takes it on WRITE: `info` is required there
+ *  (400 illegal_field_value "must contain the key 'info'" without it). A point
+ *  nobody named — the device's position, a map click — is named by its
+ *  coordinates. Every write path calls this (service, public client); anything
+ *  that is not a point passes through untouched. */
+export function geoForWire(v: unknown): unknown {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+  const g = v as { lat?: unknown; long?: unknown; info?: unknown };
+  if (typeof g.lat !== 'number' || typeof g.long !== 'number') return v;
+  if (typeof g.info === 'string' && g.info.trim()) return v;
+  return { ...g, info: `${g.lat.toFixed(5)}, ${g.long.toFixed(5)}` };
+}
 
 export type AttachmentType = 'file' | 'note' | 'url' | 'json';
 export interface Attachment {
@@ -74,8 +94,8 @@ export interface Ausleihe {
   createdat: string;
   updatedat: string | null;
   fields: {
-    handwerker?: string; // applookup -> URL zu 'Handwerker' Record
-    werkzeug?: string; // applookup -> URL zu 'Werkzeuge' Record
+    handwerker?: RecordUrl; // applookup -> URL zu 'Handwerker' Record
+    werkzeug?: RecordUrl; // applookup -> URL zu 'Werkzeuge' Record
     ausleihdatum?: string; // Format: YYYY-MM-DD oder ISO String
     geplantes_rueckgabedatum?: string; // Format: YYYY-MM-DD oder ISO String
     tatsaechliches_rueckgabedatum?: string; // Format: YYYY-MM-DD oder ISO String
@@ -97,8 +117,8 @@ export interface ReparaturWartung {
   updatedat: string | null;
   fields: {
     vorgangsart?: LookupValue;
-    werkzeug?: string; // applookup -> URL zu 'Werkzeuge' Record
-    handwerker?: string; // applookup -> URL zu 'Handwerker' Record
+    werkzeug?: RecordUrl; // applookup -> URL zu 'Werkzeuge' Record
+    handwerker?: RecordUrl; // applookup -> URL zu 'Handwerker' Record
     startdatum?: string; // Format: YYYY-MM-DD oder ISO String
     geplantes_enddatum?: string; // Format: YYYY-MM-DD oder ISO String
     tatsaechliches_enddatum?: string; // Format: YYYY-MM-DD oder ISO String
@@ -119,18 +139,26 @@ export const APP_IDS = {
 
 export const LOOKUP_OPTIONS: Record<string, Record<string, {key: string, label: string}[]>> = {
   'werkzeuge': {
-    kategorie: [{ key: "messgeraet", label: "Messgerät" }, { key: "handwerkzeug", label: "Handwerkzeug" }, { key: "elektrowerkzeug", label: "Elektrowerkzeug" }, { key: "pruefgeraet", label: "Prüfgerät" }, { key: "sonstiges", label: "Sonstiges" }],
-    status: [{ key: "verfuegbar", label: "Verfügbar" }, { key: "ausgeliehen", label: "Ausgeliehen" }, { key: "in_reparatur", label: "In Reparatur" }, { key: "in_wartung", label: "In Wartung" }, { key: "ausgemustert", label: "Ausgemustert" }],
+    kategorie: [{ key: "messgeraet", get label() { return lookupLabel('werkzeuge', 'kategorie', "messgeraet") ?? "Messgerät"; } }, { key: "handwerkzeug", get label() { return lookupLabel('werkzeuge', 'kategorie', "handwerkzeug") ?? "Handwerkzeug"; } }, { key: "elektrowerkzeug", get label() { return lookupLabel('werkzeuge', 'kategorie', "elektrowerkzeug") ?? "Elektrowerkzeug"; } }, { key: "pruefgeraet", get label() { return lookupLabel('werkzeuge', 'kategorie', "pruefgeraet") ?? "Prüfgerät"; } }, { key: "sonstiges", get label() { return lookupLabel('werkzeuge', 'kategorie', "sonstiges") ?? "Sonstiges"; } }],
+    status: [{ key: "verfuegbar", get label() { return lookupLabel('werkzeuge', 'status', "verfuegbar") ?? "Verfügbar"; } }, { key: "ausgeliehen", get label() { return lookupLabel('werkzeuge', 'status', "ausgeliehen") ?? "Ausgeliehen"; } }, { key: "in_reparatur", get label() { return lookupLabel('werkzeuge', 'status', "in_reparatur") ?? "In Reparatur"; } }, { key: "in_wartung", get label() { return lookupLabel('werkzeuge', 'status', "in_wartung") ?? "In Wartung"; } }, { key: "ausgemustert", get label() { return lookupLabel('werkzeuge', 'status', "ausgemustert") ?? "Ausgemustert"; } }],
   },
   'ausleihe': {
-    zustand_ausleihe: [{ key: "einwandfrei", label: "Einwandfrei" }, { key: "leichte_gebrauchsspuren", label: "Leichte Gebrauchsspuren" }, { key: "starke_gebrauchsspuren", label: "Starke Gebrauchsspuren" }, { key: "beschaedigt", label: "Beschädigt" }],
-    zustand_rueckgabe: [{ key: "einwandfrei", label: "Einwandfrei" }, { key: "leichte_gebrauchsspuren", label: "Leichte Gebrauchsspuren" }, { key: "starke_gebrauchsspuren", label: "Starke Gebrauchsspuren" }, { key: "beschaedigt", label: "Beschädigt" }],
+    zustand_ausleihe: [{ key: "einwandfrei", get label() { return lookupLabel('ausleihe', 'zustand_ausleihe', "einwandfrei") ?? "Einwandfrei"; } }, { key: "leichte_gebrauchsspuren", get label() { return lookupLabel('ausleihe', 'zustand_ausleihe', "leichte_gebrauchsspuren") ?? "Leichte Gebrauchsspuren"; } }, { key: "starke_gebrauchsspuren", get label() { return lookupLabel('ausleihe', 'zustand_ausleihe', "starke_gebrauchsspuren") ?? "Starke Gebrauchsspuren"; } }, { key: "beschaedigt", get label() { return lookupLabel('ausleihe', 'zustand_ausleihe', "beschaedigt") ?? "Beschädigt"; } }],
+    zustand_rueckgabe: [{ key: "einwandfrei", get label() { return lookupLabel('ausleihe', 'zustand_rueckgabe', "einwandfrei") ?? "Einwandfrei"; } }, { key: "leichte_gebrauchsspuren", get label() { return lookupLabel('ausleihe', 'zustand_rueckgabe', "leichte_gebrauchsspuren") ?? "Leichte Gebrauchsspuren"; } }, { key: "starke_gebrauchsspuren", get label() { return lookupLabel('ausleihe', 'zustand_rueckgabe', "starke_gebrauchsspuren") ?? "Starke Gebrauchsspuren"; } }, { key: "beschaedigt", get label() { return lookupLabel('ausleihe', 'zustand_rueckgabe', "beschaedigt") ?? "Beschädigt"; } }],
   },
   'reparatur_wartung': {
-    vorgangsart: [{ key: "wartung", label: "Wartung" }, { key: "reparatur", label: "Reparatur" }],
-    status_vorgang: [{ key: "offen", label: "Offen" }, { key: "in_bearbeitung", label: "In Bearbeitung" }, { key: "abgeschlossen", label: "Abgeschlossen" }],
+    vorgangsart: [{ key: "reparatur", get label() { return lookupLabel('reparatur_wartung', 'vorgangsart', "reparatur") ?? "Reparatur"; } }, { key: "wartung", get label() { return lookupLabel('reparatur_wartung', 'vorgangsart', "wartung") ?? "Wartung"; } }],
+    status_vorgang: [{ key: "offen", get label() { return lookupLabel('reparatur_wartung', 'status_vorgang', "offen") ?? "Offen"; } }, { key: "in_bearbeitung", get label() { return lookupLabel('reparatur_wartung', 'status_vorgang', "in_bearbeitung") ?? "In Bearbeitung"; } }, { key: "abgeschlossen", get label() { return lookupLabel('reparatur_wartung', 'status_vorgang', "abgeschlossen") ?? "Abgeschlossen"; } }],
   },
 };
+
+// Optimistic LookupValue writes: never re-type a label — resolve the schema
+// option instead (its label is a locale-aware getter; falls back to the key).
+// WRONG: status: { key: 'offen', label: 'Offen' }   (frozen in one language)
+// RIGHT: status: lookupOption('<appKey>', 'status', 'offen')
+export function lookupOption(app: string, field: string, key: string): LookupValue {
+  return LOOKUP_OPTIONS[app]?.[field]?.find(o => o.key === key) ?? { key, label: key };
+}
 
 export const FIELD_TYPES: Record<string, Record<string, string>> = {
   'handwerker': {

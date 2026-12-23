@@ -23,6 +23,7 @@ import { LivingAppsService, createRecordUrl } from '@/services/livingAppsService
 import { formatDate } from '@/lib/formatters';
 import { APP_IDS, LOOKUP_OPTIONS } from '@/types/app';
 import type { Werkzeuge } from '@/types/app';
+import { tx } from '@/i18n';
 
 const VORGANGSART_OPTIONS = LOOKUP_OPTIONS['reparatur_wartung']?.['vorgangsart'] ?? [];
 const STATUS_VORGANG_OPTIONS = LOOKUP_OPTIONS['reparatur_wartung']?.['status_vorgang'] ?? [];
@@ -90,7 +91,7 @@ export default function ReparaturWartungAnlegenPage() {
       await fetchAll();
       setDone(true);
     } catch (e) {
-      setSubmitError('Fehler beim Anlegen des Vorgangs. Bitte erneut versuchen.');
+      setSubmitError(tx('Fehler beim Anlegen des Vorgangs. Bitte erneut versuchen.'));
     } finally {
       setSubmitting(false);
     }
@@ -113,9 +114,9 @@ export default function ReparaturWartungAnlegenPage() {
 
   return (
     <IntentWizardShell
-      title="Reparatur / Wartung anlegen"
-      subtitle="Werkzeug auswählen und Vorgang erfassen"
-      steps={[{ label: 'Werkzeug' }, { label: 'Details' }]}
+      title={tx('Reparatur / Wartung anlegen')}
+      subtitle={tx('Werkzeug auswählen und Vorgang erfassen')}
+      steps={[{ label: tx('Werkzeug') }, { label: tx('Details') }]}
       currentStep={step}
       onStepChange={setStep}
       loading={loading}
@@ -127,9 +128,9 @@ export default function ReparaturWartungAnlegenPage() {
         <EntitySelectStep
           items={eligibleWerkzeuge.map(w => ({
             id: w.record_id,
-            title: w.fields.bezeichnung ?? '(Kein Name)',
+            title: w.fields.bezeichnung ?? tx('(Kein Name)'),
             subtitle: [
-              w.fields.inventarnummer ? `Nr. ${w.fields.inventarnummer}` : null,
+              w.fields.inventarnummer ? tx`Nr. ${w.fields.inventarnummer}` : null,
               w.fields.hersteller ?? null,
               WERKZEUG_KATEGORIE_OPTIONS.find(o => o.key === w.fields.kategorie?.key)?.label ?? null,
             ]
@@ -141,8 +142,8 @@ export default function ReparaturWartungAnlegenPage() {
             icon: <IconTool size={20} className="text-primary" />,
           }))}
           onSelect={handleSelectWerkzeug}
-          searchPlaceholder="Nach Bezeichnung oder Inventarnummer suchen …"
-          emptyText="Keine Werkzeuge verfügbar (alle ausgemustert)"
+          searchPlaceholder={tx('Nach Bezeichnung oder Inventarnummer suchen …')}
+          emptyText={tx('Keine Werkzeuge verfügbar (alle ausgemustert)')}
           emptyIcon={<IconTool size={32} className="text-muted-foreground" />}
         />
       )}
@@ -155,10 +156,10 @@ export default function ReparaturWartungAnlegenPage() {
             <div className="rounded-2xl border bg-card p-4 flex items-start gap-3">
               <IconTool size={20} className="text-primary mt-0.5 shrink-0" />
               <div className="min-w-0">
-                <p className="font-medium truncate">{selectedWerkzeug.fields.bezeichnung ?? '(Kein Name)'}</p>
+                <p className="font-medium truncate">{selectedWerkzeug.fields.bezeichnung ?? tx('(Kein Name)')}</p>
                 <div className="flex flex-wrap gap-2 mt-1 text-sm text-muted-foreground">
                   {selectedWerkzeug.fields.inventarnummer && (
-                    <span>Nr. {selectedWerkzeug.fields.inventarnummer}</span>
+                    <span>{tx('Nr.')} {selectedWerkzeug.fields.inventarnummer}</span>
                   )}
                   {selectedWerkzeug.fields.hersteller && (
                     <span>· {selectedWerkzeug.fields.hersteller}</span>
@@ -177,13 +178,13 @@ export default function ReparaturWartungAnlegenPage() {
                 className="ml-auto shrink-0"
                 onClick={() => setStep(1)}
               >
-                Ändern
+                {tx('Ändern')}
               </Button>
             </div>
 
             {/* Vorgangsart */}
             <div className="space-y-2">
-              <Label>Vorgangsart *</Label>
+              <Label>{tx('Vorgangsart *')}</Label>
               <div className="flex gap-3 flex-wrap">
                 {VORGANGSART_OPTIONS.map(opt => (
                   <button
@@ -204,7 +205,7 @@ export default function ReparaturWartungAnlegenPage() {
 
             {/* Startdatum */}
             <div className="space-y-2">
-              <Label htmlFor="startdatum">Startdatum *</Label>
+              <Label htmlFor="startdatum">{tx('Startdatum *')}</Label>
               <Input
                 id="startdatum"
                 type="date"
@@ -215,7 +216,7 @@ export default function ReparaturWartungAnlegenPage() {
 
             {/* Geplantes Enddatum */}
             <div className="space-y-2">
-              <Label htmlFor="geplantes_enddatum">Geplantes Enddatum</Label>
+              <Label htmlFor="geplantes_enddatum">{tx('Geplantes Enddatum')}</Label>
               <Input
                 id="geplantes_enddatum"
                 type="date"
@@ -227,25 +228,25 @@ export default function ReparaturWartungAnlegenPage() {
 
             {/* Beschreibung */}
             <div className="space-y-2">
-              <Label htmlFor="beschreibung">Beschreibung</Label>
+              <Label htmlFor="beschreibung">{tx('Beschreibung')}</Label>
               <Textarea
                 id="beschreibung"
                 value={beschreibung}
                 onChange={e => setBeschreibung(e.target.value)}
-                placeholder="Was soll repariert oder gewartet werden?"
+                placeholder={tx('Was soll repariert oder gewartet werden?')}
                 rows={3}
               />
             </div>
 
             {/* Handwerker */}
             <div className="space-y-2">
-              <Label htmlFor="handwerker">Zuständiger Handwerker</Label>
+              <Label htmlFor="handwerker">{tx('Zuständiger Handwerker')}</Label>
               <Select value={handwerkerId} onValueChange={setHandwerkerId}>
                 <SelectTrigger id="handwerker">
-                  <SelectValue placeholder="Handwerker auswählen (optional)" />
+                  <SelectValue placeholder={tx('Handwerker auswählen (optional)')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="none">Kein Handwerker</SelectItem>
+                  <SelectItem value="none">{tx('Kein Handwerker')}</SelectItem>
                   {handwerker.map(h => (
                     <SelectItem key={h.record_id} value={h.record_id}>
                       {[h.fields.vorname, h.fields.nachname].filter(Boolean).join(' ') || h.record_id}
@@ -258,7 +259,7 @@ export default function ReparaturWartungAnlegenPage() {
 
             {/* Status Vorgang */}
             <div className="space-y-2">
-              <Label htmlFor="status_vorgang">Status des Vorgangs *</Label>
+              <Label htmlFor="status_vorgang">{tx('Status des Vorgangs *')}</Label>
               <Select value={statusVorgang} onValueChange={setStatusVorgang}>
                 <SelectTrigger id="status_vorgang">
                   <SelectValue />
@@ -275,7 +276,7 @@ export default function ReparaturWartungAnlegenPage() {
 
             {/* Kosten */}
             <div className="space-y-2">
-              <Label htmlFor="kosten">Geschätzte Kosten (€)</Label>
+              <Label htmlFor="kosten">{tx('Geschätzte Kosten (€)')}</Label>
               <Input
                 id="kosten"
                 type="number"
@@ -289,23 +290,23 @@ export default function ReparaturWartungAnlegenPage() {
 
             {/* Bemerkungen */}
             <div className="space-y-2">
-              <Label htmlFor="bemerkungen_rw">Bemerkungen</Label>
+              <Label htmlFor="bemerkungen_rw">{tx('Bemerkungen')}</Label>
               <Textarea
                 id="bemerkungen_rw"
                 value={bemerkungenRw}
                 onChange={e => setBemerkungenRw(e.target.value)}
-                placeholder="Weitere Hinweise zum Vorgang …"
+                placeholder={tx('Weitere Hinweise zum Vorgang …')}
                 rows={2}
               />
             </div>
 
             {/* Statushinweis */}
             <div className="rounded-xl border border-border bg-secondary/50 px-4 py-3 text-sm text-muted-foreground">
-              Nach dem Anlegen wird der Werkzeugstatus automatisch auf{' '}
+              {tx('Nach dem Anlegen wird der Werkzeugstatus automatisch auf')}{' '}
               <span className="font-medium text-foreground">
-                {vorgangsart === 'reparatur' ? 'In Reparatur' : 'In Wartung'}
+                {vorgangsart === 'reparatur' ? tx('In Reparatur') : tx('In Wartung')}
               </span>{' '}
-              gesetzt.
+              {tx('gesetzt.')}
             </div>
 
             {submitError && (
@@ -314,24 +315,24 @@ export default function ReparaturWartungAnlegenPage() {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Button variant="outline" onClick={() => setStep(1)} disabled={submitting}>
-                Zurück
+                {tx('Zurück')}
               </Button>
               <Button
                 onClick={handleSubmit}
                 disabled={submitting || !startdatum || !vorgangsart}
                 className="flex-1"
               >
-                {submitting ? 'Wird angelegt …' : 'Vorgang anlegen'}
+                {submitting ? tx('Wird angelegt …') : tx('Vorgang anlegen')}
               </Button>
             </div>
           </div>
         ) : (
           <div className="text-center py-12 space-y-3">
             <p className="text-sm text-muted-foreground">
-              Dieser Schritt braucht ein ausgewähltes Werkzeug aus Schritt 1.
+              {tx('Dieser Schritt braucht ein ausgewähltes Werkzeug aus Schritt 1.')}
             </p>
             <Button variant="outline" onClick={() => setStep(1)}>
-              Neu starten
+              {tx('Neu starten')}
             </Button>
           </div>
         )
@@ -345,17 +346,16 @@ export default function ReparaturWartungAnlegenPage() {
               <IconCheck size={40} className="text-primary" />
             </div>
           </div>
-          <h2 className="text-xl font-semibold">Vorgang angelegt</h2>
+          <h2 className="text-xl font-semibold">{tx('Vorgang angelegt')}</h2>
           <p className="text-sm text-muted-foreground max-w-xs mx-auto">
-            Der {vorgangsart === 'reparatur' ? 'Reparatur' : 'Wartungs'}vorgang wurde erfolgreich
-            erfasst und der Werkzeugstatus aktualisiert.
+            {tx('Der')} {vorgangsart === 'reparatur' ? tx('Reparatur') : tx('Wartungs')}{tx('vorgang wurde erfolgreich erfasst und der Werkzeugstatus aktualisiert.')}
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button variant="outline" onClick={handleReset}>
-              Weiteren Vorgang anlegen
+              {tx('Weiteren Vorgang anlegen')}
             </Button>
             <Button asChild>
-              <a href="#/">Zurück zum Dashboard</a>
+              <a href="#/">{tx('Zurück zum Dashboard')}</a>
             </Button>
           </div>
         </div>

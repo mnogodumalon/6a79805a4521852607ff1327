@@ -8,6 +8,8 @@
       "main": false,
       "controls": {
         "vorname": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623/controls/vorname",
           "identifier": "vorname",
           "label": "Vorname",
           "type": "string",
@@ -20,9 +22,12 @@
           "in_text": true,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "nachname": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623/controls/nachname",
           "identifier": "nachname",
           "label": "Nachname",
           "type": "string",
@@ -35,9 +40,12 @@
           "in_text": true,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "personalnummer": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623/controls/personalnummer",
           "identifier": "personalnummer",
           "label": "Personalnummer",
           "type": "string",
@@ -50,9 +58,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "abteilung": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623/controls/abteilung",
           "identifier": "abteilung",
           "label": "Abteilung",
           "type": "string",
@@ -65,9 +76,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "telefon": {
+          "kind": "telcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623/controls/telefon",
           "identifier": "telefon",
           "label": "Telefonnummer",
           "type": "string",
@@ -80,9 +94,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "email": {
+          "kind": "emailcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623/controls/email",
           "identifier": "email",
           "label": "E-Mail-Adresse",
           "type": "string",
@@ -95,7 +112,8 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": null,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         }
       }
     },
@@ -105,6 +123,8 @@
       "main": false,
       "controls": {
         "bezeichnung": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/controls/bezeichnung",
           "identifier": "bezeichnung",
           "label": "Bezeichnung",
           "type": "string",
@@ -117,9 +137,12 @@
           "in_text": true,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "inventarnummer": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/controls/inventarnummer",
           "identifier": "inventarnummer",
           "label": "Inventarnummer",
           "type": "string",
@@ -132,9 +155,12 @@
           "in_text": true,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "kategorie": {
+          "kind": "lookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/controls/kategorie",
           "identifier": "kategorie",
           "label": "Kategorie",
           "type": "lookup",
@@ -148,15 +174,50 @@
           "in_structured_search": null,
           "in_fulltext_search": true,
           "in_expert_search": true,
+          "translations": null,
           "lookup_data": {
             "messgeraet": "Messgerät",
             "handwerkzeug": "Handwerkzeug",
             "elektrowerkzeug": "Elektrowerkzeug",
             "pruefgeraet": "Prüfgerät",
             "sonstiges": "Sonstiges"
+          },
+          "lookup_items": {
+            "messgeraet": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Messgerät",
+              "translations": null
+            },
+            "handwerkzeug": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Handwerkzeug",
+              "translations": null
+            },
+            "elektrowerkzeug": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Elektrowerkzeug",
+              "translations": null
+            },
+            "pruefgeraet": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Prüfgerät",
+              "translations": null
+            },
+            "sonstiges": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Sonstiges",
+              "translations": null
+            }
           }
         },
         "hersteller": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/controls/hersteller",
           "identifier": "hersteller",
           "label": "Hersteller",
           "type": "string",
@@ -169,9 +230,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "modell": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/controls/modell",
           "identifier": "modell",
           "label": "Modell",
           "type": "string",
@@ -184,9 +248,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "anschaffungsdatum": {
+          "kind": "datecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/controls/anschaffungsdatum",
           "identifier": "anschaffungsdatum",
           "label": "Anschaffungsdatum",
           "type": "date",
@@ -199,9 +266,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": null,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "status": {
+          "kind": "lookupradiocontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/controls/status",
           "identifier": "status",
           "label": "Status",
           "type": "lookup",
@@ -215,15 +285,50 @@
           "in_structured_search": null,
           "in_fulltext_search": null,
           "in_expert_search": true,
+          "translations": null,
           "lookup_data": {
             "verfuegbar": "Verfügbar",
             "ausgeliehen": "Ausgeliehen",
             "in_reparatur": "In Reparatur",
             "in_wartung": "In Wartung",
             "ausgemustert": "Ausgemustert"
+          },
+          "lookup_items": {
+            "verfuegbar": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Verfügbar",
+              "translations": null
+            },
+            "ausgeliehen": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Ausgeliehen",
+              "translations": null
+            },
+            "in_reparatur": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "In Reparatur",
+              "translations": null
+            },
+            "in_wartung": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "In Wartung",
+              "translations": null
+            },
+            "ausgemustert": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Ausgemustert",
+              "translations": null
+            }
           }
         },
         "bemerkungen_werkzeug": {
+          "kind": "textareacontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/controls/bemerkungen_werkzeug",
           "identifier": "bemerkungen_werkzeug",
           "label": "Bemerkungen",
           "type": "string",
@@ -236,7 +341,8 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": null,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         }
       }
     },
@@ -246,12 +352,14 @@
       "main": false,
       "controls": {
         "handwerker": {
+          "kind": "applookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797fa8a17838fe43f7332d/controls/handwerker",
           "identifier": "handwerker",
           "label": "Handwerker",
           "type": "applookup",
           "subtype": "select",
           "fulltype": "applookup/select",
-          "description": "A reference to a LivingApp record from the target lookup app 'Handwerker' with the id `6a797f1f598eb63159e23623` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/apps/6a797f1f598eb63159e23623/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6a797f1f598eb63159e23623/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "description": "A reference to a LivingApp record from the target lookup app 'Handwerker' with the id `6a797f1f598eb63159e23623` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6a797f1f598eb63159e23623/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
           "required": true,
           "in_list": true,
           "in_mobile_list": true,
@@ -259,15 +367,19 @@
           "in_structured_search": null,
           "in_fulltext_search": true,
           "in_expert_search": true,
-          "lookup_app": "https://ci04.ci.xist4c.de/rest/apps/6a797f1f598eb63159e23623"
+          "translations": null,
+          "lookup_app": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623",
+          "on_delete": null
         },
         "werkzeug": {
+          "kind": "applookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797fa8a17838fe43f7332d/controls/werkzeug",
           "identifier": "werkzeug",
           "label": "Werkzeug",
           "type": "applookup",
           "subtype": "select",
           "fulltype": "applookup/select",
-          "description": "A reference to a LivingApp record from the target lookup app 'Werkzeuge' with the id `6a797f62a9cc10558a59528d` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/apps/6a797f62a9cc10558a59528d/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6a797f62a9cc10558a59528d/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "description": "A reference to a LivingApp record from the target lookup app 'Werkzeuge' with the id `6a797f62a9cc10558a59528d` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6a797f62a9cc10558a59528d/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
           "required": true,
           "in_list": true,
           "in_mobile_list": true,
@@ -275,9 +387,13 @@
           "in_structured_search": null,
           "in_fulltext_search": true,
           "in_expert_search": true,
-          "lookup_app": "https://ci04.ci.xist4c.de/rest/apps/6a797f62a9cc10558a59528d"
+          "translations": null,
+          "lookup_app": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d",
+          "on_delete": null
         },
         "ausleihdatum": {
+          "kind": "datetimeminutecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797fa8a17838fe43f7332d/controls/ausleihdatum",
           "identifier": "ausleihdatum",
           "label": "Ausleihdatum und -uhrzeit",
           "type": "date",
@@ -290,9 +406,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "geplantes_rueckgabedatum": {
+          "kind": "datecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797fa8a17838fe43f7332d/controls/geplantes_rueckgabedatum",
           "identifier": "geplantes_rueckgabedatum",
           "label": "Geplantes Rückgabedatum",
           "type": "date",
@@ -305,9 +424,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "tatsaechliches_rueckgabedatum": {
+          "kind": "datecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797fa8a17838fe43f7332d/controls/tatsaechliches_rueckgabedatum",
           "identifier": "tatsaechliches_rueckgabedatum",
           "label": "Tatsächliches Rückgabedatum",
           "type": "date",
@@ -320,9 +442,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "zustand_ausleihe": {
+          "kind": "lookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797fa8a17838fe43f7332d/controls/zustand_ausleihe",
           "identifier": "zustand_ausleihe",
           "label": "Zustand bei Ausleihe",
           "type": "lookup",
@@ -336,14 +461,43 @@
           "in_structured_search": null,
           "in_fulltext_search": null,
           "in_expert_search": true,
+          "translations": null,
           "lookup_data": {
             "einwandfrei": "Einwandfrei",
             "leichte_gebrauchsspuren": "Leichte Gebrauchsspuren",
             "starke_gebrauchsspuren": "Starke Gebrauchsspuren",
             "beschaedigt": "Beschädigt"
+          },
+          "lookup_items": {
+            "einwandfrei": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Einwandfrei",
+              "translations": null
+            },
+            "leichte_gebrauchsspuren": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Leichte Gebrauchsspuren",
+              "translations": null
+            },
+            "starke_gebrauchsspuren": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Starke Gebrauchsspuren",
+              "translations": null
+            },
+            "beschaedigt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Beschädigt",
+              "translations": null
+            }
           }
         },
         "zustand_rueckgabe": {
+          "kind": "lookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797fa8a17838fe43f7332d/controls/zustand_rueckgabe",
           "identifier": "zustand_rueckgabe",
           "label": "Zustand bei Rückgabe",
           "type": "lookup",
@@ -357,14 +511,43 @@
           "in_structured_search": null,
           "in_fulltext_search": null,
           "in_expert_search": true,
+          "translations": null,
           "lookup_data": {
             "einwandfrei": "Einwandfrei",
             "leichte_gebrauchsspuren": "Leichte Gebrauchsspuren",
             "starke_gebrauchsspuren": "Starke Gebrauchsspuren",
             "beschaedigt": "Beschädigt"
+          },
+          "lookup_items": {
+            "einwandfrei": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Einwandfrei",
+              "translations": null
+            },
+            "leichte_gebrauchsspuren": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Leichte Gebrauchsspuren",
+              "translations": null
+            },
+            "starke_gebrauchsspuren": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Starke Gebrauchsspuren",
+              "translations": null
+            },
+            "beschaedigt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Beschädigt",
+              "translations": null
+            }
           }
         },
         "bemerkungen_ausleihe": {
+          "kind": "textareacontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797fa8a17838fe43f7332d/controls/bemerkungen_ausleihe",
           "identifier": "bemerkungen_ausleihe",
           "label": "Bemerkungen",
           "type": "string",
@@ -377,7 +560,8 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": null,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         }
       }
     },
@@ -387,6 +571,8 @@
       "main": false,
       "controls": {
         "vorgangsart": {
+          "kind": "lookupradiocontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/vorgangsart",
           "identifier": "vorgangsart",
           "label": "Vorgangsart",
           "type": "lookup",
@@ -400,18 +586,35 @@
           "in_structured_search": null,
           "in_fulltext_search": true,
           "in_expert_search": true,
+          "translations": null,
           "lookup_data": {
-            "wartung": "Wartung",
-            "reparatur": "Reparatur"
+            "reparatur": "Reparatur",
+            "wartung": "Wartung"
+          },
+          "lookup_items": {
+            "reparatur": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Reparatur",
+              "translations": null
+            },
+            "wartung": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Wartung",
+              "translations": null
+            }
           }
         },
         "werkzeug": {
+          "kind": "applookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/werkzeug",
           "identifier": "werkzeug",
           "label": "Werkzeug",
           "type": "applookup",
           "subtype": "select",
           "fulltype": "applookup/select",
-          "description": "A reference to a LivingApp record from the target lookup app 'Werkzeuge' with the id `6a797f62a9cc10558a59528d` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/apps/6a797f62a9cc10558a59528d/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6a797f62a9cc10558a59528d/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "description": "A reference to a LivingApp record from the target lookup app 'Werkzeuge' with the id `6a797f62a9cc10558a59528d` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6a797f62a9cc10558a59528d/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
           "required": true,
           "in_list": true,
           "in_mobile_list": true,
@@ -419,15 +622,19 @@
           "in_structured_search": null,
           "in_fulltext_search": true,
           "in_expert_search": true,
-          "lookup_app": "https://ci04.ci.xist4c.de/rest/apps/6a797f62a9cc10558a59528d"
+          "translations": null,
+          "lookup_app": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f62a9cc10558a59528d",
+          "on_delete": null
         },
         "handwerker": {
+          "kind": "applookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/handwerker",
           "identifier": "handwerker",
           "label": "Beauftragender Handwerker",
           "type": "applookup",
           "subtype": "select",
           "fulltype": "applookup/select",
-          "description": "A reference to a LivingApp record from the target lookup app 'Handwerker' with the id `6a797f1f598eb63159e23623` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/apps/6a797f1f598eb63159e23623/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6a797f1f598eb63159e23623/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "description": "A reference to a LivingApp record from the target lookup app 'Handwerker' with the id `6a797f1f598eb63159e23623` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6a797f1f598eb63159e23623/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
           "required": false,
           "in_list": true,
           "in_mobile_list": false,
@@ -435,9 +642,13 @@
           "in_structured_search": null,
           "in_fulltext_search": true,
           "in_expert_search": true,
-          "lookup_app": "https://ci04.ci.xist4c.de/rest/apps/6a797f1f598eb63159e23623"
+          "translations": null,
+          "lookup_app": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797f1f598eb63159e23623",
+          "on_delete": null
         },
         "startdatum": {
+          "kind": "datecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/startdatum",
           "identifier": "startdatum",
           "label": "Startdatum",
           "type": "date",
@@ -450,9 +661,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "geplantes_enddatum": {
+          "kind": "datecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/geplantes_enddatum",
           "identifier": "geplantes_enddatum",
           "label": "Geplantes Enddatum",
           "type": "date",
@@ -465,9 +679,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": true,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "tatsaechliches_enddatum": {
+          "kind": "datecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/tatsaechliches_enddatum",
           "identifier": "tatsaechliches_enddatum",
           "label": "Tatsächliches Enddatum",
           "type": "date",
@@ -480,9 +697,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": null,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "beschreibung": {
+          "kind": "textareacontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/beschreibung",
           "identifier": "beschreibung",
           "label": "Beschreibung",
           "type": "string",
@@ -495,9 +715,12 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": null,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         },
         "status_vorgang": {
+          "kind": "lookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/status_vorgang",
           "identifier": "status_vorgang",
           "label": "Status",
           "type": "lookup",
@@ -511,13 +734,36 @@
           "in_structured_search": null,
           "in_fulltext_search": null,
           "in_expert_search": true,
+          "translations": null,
           "lookup_data": {
             "offen": "Offen",
             "in_bearbeitung": "In Bearbeitung",
             "abgeschlossen": "Abgeschlossen"
+          },
+          "lookup_items": {
+            "offen": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Offen",
+              "translations": null
+            },
+            "in_bearbeitung": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "In Bearbeitung",
+              "translations": null
+            },
+            "abgeschlossen": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Abgeschlossen",
+              "translations": null
+            }
           }
         },
         "kosten": {
+          "kind": "numbercontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/kosten",
           "identifier": "kosten",
           "label": "Kosten (€)",
           "type": "number",
@@ -531,9 +777,12 @@
           "in_structured_search": null,
           "in_fulltext_search": null,
           "in_expert_search": true,
+          "translations": null,
           "precision": null
         },
         "bemerkungen_rw": {
+          "kind": "textareacontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6a797feffb22b4a0c579b844/controls/bemerkungen_rw",
           "identifier": "bemerkungen_rw",
           "label": "Bemerkungen",
           "type": "string",
@@ -546,7 +795,8 @@
           "in_text": false,
           "in_structured_search": null,
           "in_fulltext_search": null,
-          "in_expert_search": true
+          "in_expert_search": true,
+          "translations": null
         }
       }
     }

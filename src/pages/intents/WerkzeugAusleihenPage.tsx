@@ -19,6 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent } from '@/components/ui/card';
+import { tx } from '@/i18n';
 
 const ZUSTAND_OPTIONS = LOOKUP_OPTIONS['ausleihe']?.['zustand_ausleihe'] ?? [];
 
@@ -75,7 +76,7 @@ export default function WerkzeugAusleihenPage() {
       await fetchAll();
       setDone(true);
     } catch (e) {
-      setSubmitError('Fehler beim Speichern. Bitte erneut versuchen.');
+      setSubmitError(tx('Fehler beim Speichern. Bitte erneut versuchen.'));
     } finally {
       setSubmitting(false);
     }
@@ -95,12 +96,12 @@ export default function WerkzeugAusleihenPage() {
 
   return (
     <IntentWizardShell
-      title="Werkzeug ausleihen"
-      subtitle="Handwerker und Werkzeug auswählen, Ausleihe anlegen"
+      title={tx('Werkzeug ausleihen')}
+      subtitle={tx('Handwerker und Werkzeug auswählen, Ausleihe anlegen')}
       steps={[
-        { label: 'Handwerker' },
-        { label: 'Werkzeug' },
-        { label: 'Details' },
+        { label: tx('Handwerker') },
+        { label: tx('Werkzeug') },
+        { label: tx('Details') },
       ]}
       currentStep={step}
       onStepChange={setStep}
@@ -113,15 +114,15 @@ export default function WerkzeugAusleihenPage() {
         <EntitySelectStep
           items={handwerker.map((h) => ({
             id: h.record_id,
-            title: [h.fields.vorname, h.fields.nachname].filter(Boolean).join(' ') || '(Kein Name)',
-            subtitle: [h.fields.personalnummer ? `Nr. ${h.fields.personalnummer}` : null, h.fields.abteilung]
+            title: [h.fields.vorname, h.fields.nachname].filter(Boolean).join(' ') || tx('(Kein Name)'),
+            subtitle: [h.fields.personalnummer ? tx`Nr. ${h.fields.personalnummer}` : null, h.fields.abteilung]
               .filter(Boolean)
               .join(' · '),
             icon: <IconUser size={20} className="text-primary" />,
           }))}
           onSelect={handleHandwerkerSelect}
-          searchPlaceholder="Nach Name oder Personalnummer suchen …"
-          emptyText="Kein Handwerker gefunden."
+          searchPlaceholder={tx('Nach Name oder Personalnummer suchen …')}
+          emptyText={tx('Kein Handwerker gefunden.')}
         />
       )}
 
@@ -132,7 +133,7 @@ export default function WerkzeugAusleihenPage() {
             <div className="flex items-center gap-2 px-1 text-sm text-muted-foreground">
               <IconUser size={14} className="shrink-0" />
               <span>
-                Ausleihender:{' '}
+                {tx('Ausleihender:')}{' '}
                 <span className="font-medium text-foreground">
                   {[selectedHandwerker.fields.vorname, selectedHandwerker.fields.nachname]
                     .filter(Boolean)
@@ -142,8 +143,8 @@ export default function WerkzeugAusleihenPage() {
             </div>
           ) : (
             <div className="text-center py-12 space-y-3">
-              <p className="text-sm text-muted-foreground">Dieser Schritt braucht die Auswahl aus Schritt 1.</p>
-              <Button variant="outline" onClick={() => setStep(1)}>Neu starten</Button>
+              <p className="text-sm text-muted-foreground">{tx('Dieser Schritt braucht die Auswahl aus Schritt 1.')}</p>
+              <Button variant="outline" onClick={() => setStep(1)}>{tx('Neu starten')}</Button>
             </div>
           )}
 
@@ -151,9 +152,9 @@ export default function WerkzeugAusleihenPage() {
             <EntitySelectStep
               items={verfuegbareWerkzeuge.map((w) => ({
                 id: w.record_id,
-                title: w.fields.bezeichnung ?? '(Kein Name)',
+                title: w.fields.bezeichnung ?? tx('(Kein Name)'),
                 subtitle: [
-                  w.fields.inventarnummer ? `Nr. ${w.fields.inventarnummer}` : null,
+                  w.fields.inventarnummer ? tx`Nr. ${w.fields.inventarnummer}` : null,
                   w.fields.hersteller,
                   w.fields.modell,
                 ]
@@ -163,13 +164,13 @@ export default function WerkzeugAusleihenPage() {
                   ? { key: w.fields.status.key, label: w.fields.status.label }
                   : undefined,
                 stats: w.fields.kategorie
-                  ? [{ label: 'Kategorie', value: w.fields.kategorie.label }]
+                  ? [{ label: tx('Kategorie'), value: w.fields.kategorie.label }]
                   : undefined,
                 icon: <IconTool size={20} className="text-primary" />,
               }))}
               onSelect={handleWerkzeugSelect}
-              searchPlaceholder="Nach Bezeichnung oder Inventarnummer suchen …"
-              emptyText="Kein verfügbares Werkzeug gefunden."
+              searchPlaceholder={tx('Nach Bezeichnung oder Inventarnummer suchen …')}
+              emptyText={tx('Kein verfügbares Werkzeug gefunden.')}
             />
           )}
         </div>
@@ -186,21 +187,21 @@ export default function WerkzeugAusleihenPage() {
                   <IconCheck size={40} className="text-primary" />
                 </div>
                 <div className="space-y-1">
-                  <h2 className="text-lg font-semibold">Ausleihe erfolgreich angelegt</h2>
+                  <h2 className="text-lg font-semibold">{tx('Ausleihe erfolgreich angelegt')}</h2>
                   <p className="text-sm text-muted-foreground">
-                    <span className="font-medium">{selectedWerkzeug.fields.bezeichnung}</span> wurde an{' '}
+                    <span className="font-medium">{selectedWerkzeug.fields.bezeichnung}</span> {tx('wurde an')}{' '}
                     <span className="font-medium">
                       {[selectedHandwerker.fields.vorname, selectedHandwerker.fields.nachname]
                         .filter(Boolean)
                         .join(' ')}
                     </span>{' '}
-                    ausgeliehen und als „Ausgeliehen" markiert.
+                    {tx('ausgeliehen und als „Ausgeliehen" markiert.')}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3 justify-center">
-                  <Button onClick={handleReset}>Neue Ausleihe anlegen</Button>
+                  <Button onClick={handleReset}>{tx('Neue Ausleihe anlegen')}</Button>
                   <Button variant="outline" asChild>
-                    <a href="#/">Zurück zum Dashboard</a>
+                    <a href="#/">{tx('Zurück zum Dashboard')}</a>
                   </Button>
                 </div>
               </div>
@@ -213,7 +214,7 @@ export default function WerkzeugAusleihenPage() {
                     <CardContent className="p-4 flex items-start gap-3">
                       <IconUser size={18} className="shrink-0 mt-0.5 text-muted-foreground" />
                       <div className="min-w-0">
-                        <p className="text-xs text-muted-foreground">Handwerker</p>
+                        <p className="text-xs text-muted-foreground">{tx('Handwerker')}</p>
                         <p className="font-medium truncate">
                           {[selectedHandwerker.fields.vorname, selectedHandwerker.fields.nachname]
                             .filter(Boolean)
@@ -231,12 +232,12 @@ export default function WerkzeugAusleihenPage() {
                     <CardContent className="p-4 flex items-start gap-3">
                       <IconTool size={18} className="shrink-0 mt-0.5 text-muted-foreground" />
                       <div className="min-w-0">
-                        <p className="text-xs text-muted-foreground">Werkzeug</p>
+                        <p className="text-xs text-muted-foreground">{tx('Werkzeug')}</p>
                         <p className="font-medium truncate">{selectedWerkzeug.fields.bezeichnung}</p>
                         <div className="flex items-center gap-2 mt-0.5">
                           {selectedWerkzeug.fields.inventarnummer && (
                             <span className="text-xs text-muted-foreground">
-                              Nr. {selectedWerkzeug.fields.inventarnummer}
+                              {tx('Nr.')} {selectedWerkzeug.fields.inventarnummer}
                             </span>
                           )}
                           {selectedWerkzeug.fields.status && (
@@ -255,13 +256,13 @@ export default function WerkzeugAusleihenPage() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-sm font-medium">
                     <IconClipboardCheck size={16} className="shrink-0 text-primary" />
-                    Ausleihdetails
+                    {tx('Ausleihdetails')}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="text-sm font-medium" htmlFor="ausleihdatum">
-                        Ausleihdatum <span className="text-destructive">*</span>
+                        {tx('Ausleihdatum')} <span className="text-destructive">*</span>
                       </label>
                       <Input
                         id="ausleihdatum"
@@ -272,7 +273,7 @@ export default function WerkzeugAusleihenPage() {
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-sm font-medium" htmlFor="rueckgabe">
-                        Geplante Rückgabe
+                        {tx('Geplante Rückgabe')}
                       </label>
                       <Input
                         id="rueckgabe"
@@ -285,14 +286,14 @@ export default function WerkzeugAusleihenPage() {
 
                   <div className="space-y-1.5">
                     <label className="text-sm font-medium" htmlFor="zustand">
-                      Zustand bei Ausleihe
+                      {tx('Zustand bei Ausleihe')}
                     </label>
                     <Select value={zustandKey} onValueChange={setZustandKey}>
                       <SelectTrigger id="zustand">
-                        <SelectValue placeholder="Zustand auswählen …" />
+                        <SelectValue placeholder={tx('Zustand auswählen …')} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="none">Kein Zustand angegeben</SelectItem>
+                        <SelectItem value="none">{tx('Kein Zustand angegeben')}</SelectItem>
                         {ZUSTAND_OPTIONS.map((opt) => (
                           <SelectItem key={opt.key} value={opt.key}>
                             {opt.label}
@@ -304,13 +305,13 @@ export default function WerkzeugAusleihenPage() {
 
                   <div className="space-y-1.5">
                     <label className="text-sm font-medium" htmlFor="bemerkungen">
-                      Bemerkungen
+                      {tx('Bemerkungen')}
                     </label>
                     <Textarea
                       id="bemerkungen"
                       value={bemerkungen}
                       onChange={(e) => setBemerkungen(e.target.value)}
-                      placeholder="Optionale Hinweise zur Ausleihe …"
+                      placeholder={tx('Optionale Hinweise zur Ausleihe …')}
                       rows={3}
                     />
                   </div>
@@ -325,18 +326,18 @@ export default function WerkzeugAusleihenPage() {
                     onClick={handleSubmit}
                     disabled={submitting || !ausleihdatum}
                   >
-                    {submitting ? 'Wird gespeichert …' : 'Ausleihe anlegen'}
+                    {submitting ? tx('Wird gespeichert …') : tx('Ausleihe anlegen')}
                   </Button>
                   <Button variant="outline" onClick={() => setStep(2)} disabled={submitting}>
-                    Zurück
+                    {tx('Zurück')}
                   </Button>
                 </div>
               </div>
             )
           ) : (
             <div className="text-center py-12 space-y-3">
-              <p className="text-sm text-muted-foreground">Dieser Schritt braucht die Auswahl aus Schritt 1 und 2.</p>
-              <Button variant="outline" onClick={() => setStep(1)}>Neu starten</Button>
+              <p className="text-sm text-muted-foreground">{tx('Dieser Schritt braucht die Auswahl aus Schritt 1 und 2.')}</p>
+              <Button variant="outline" onClick={() => setStep(1)}>{tx('Neu starten')}</Button>
             </div>
           )}
         </div>

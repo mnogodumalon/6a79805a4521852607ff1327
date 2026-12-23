@@ -4,23 +4,26 @@ import { extractRecordId } from '@/services/livingAppsService';
 import {
   RecordSection, RecordField, RecordRelation, RecordAttachments,
 } from '@/components/widgets/RecordView';
+import { t, appLabel, fieldLabel } from '@/i18n';
 import { SatelliteSection } from '@/components/SatelliteSection';
+import { usePermissions } from '@/lib/permissions';
+import { displayNameOf, displayPart } from '@/lib/journey/rules';
 
 export interface HandwerkerDetailsProps {
   /** Der Record — enriched oder roh; alle Felder werden hier gerendert. */
   record: Handwerker;
-  /** 1:N „Ausleihe": VOLLE Liste — der Block filtert auf diesen Record. */
+  /** 1:N „Ausleihe" (handwerker): VOLLE Liste — der Block filtert auf diesen Record. */
   ausleiheList: Ausleihe[];
   /** Zeilen-Klick → overlay.push auf das Ausleihe-Detail (nie der Edit-Dialog). */
   onOpenAusleihe: (record: Ausleihe) => void;
   /** Kontextuelles „+": öffnet den Ausleihe-Dialog mit diesem Record vorgesetzt. */
-  onAddAusleihe: () => void;
-  /** 1:N „Reparatur & Wartung": VOLLE Liste — der Block filtert auf diesen Record. */
+  onAddAusleihe?: () => void;
+  /** 1:N „Reparatur & Wartung" (handwerker): VOLLE Liste — der Block filtert auf diesen Record. */
   reparaturWartungList: ReparaturWartung[];
   /** Zeilen-Klick → overlay.push auf das ReparaturWartung-Detail (nie der Edit-Dialog). */
   onOpenReparaturWartung: (record: ReparaturWartung) => void;
   /** Kontextuelles „+": öffnet den ReparaturWartung-Dialog mit diesem Record vorgesetzt. */
-  onAddReparaturWartung: () => void;
+  onAddReparaturWartung?: () => void;
 }
 
 export function HandwerkerDetails({
@@ -32,36 +35,38 @@ export function HandwerkerDetails({
   onOpenReparaturWartung,
   onAddReparaturWartung,
 }: HandwerkerDetailsProps) {
+  // attachments are a write to this record — read-only without the platform right
+  const perms = usePermissions();
   return (
     <>
-      <RecordSection title="Details" cols={2}>
-        <RecordField label="Vorname" value={record.fields.vorname} format="text" />
-        <RecordField label="Nachname" value={record.fields.nachname} format="text" />
-        <RecordField label="Personalnummer" value={record.fields.personalnummer} format="text" />
-        <RecordField label="Abteilung" value={record.fields.abteilung} format="text" />
-        <RecordField label="Telefonnummer" value={record.fields.telefon} format="text" />
-        <RecordField label="E-Mail-Adresse" value={record.fields.email} format="email" />
+      <RecordSection title={t('details')} cols={2}>
+        <RecordField label={fieldLabel('handwerker', 'vorname')} value={record.fields.vorname} format="text" />
+        <RecordField label={fieldLabel('handwerker', 'nachname')} value={record.fields.nachname} format="text" />
+        <RecordField label={fieldLabel('handwerker', 'personalnummer')} value={record.fields.personalnummer} format="text" />
+        <RecordField label={fieldLabel('handwerker', 'abteilung')} value={record.fields.abteilung} format="text" />
+        <RecordField label={fieldLabel('handwerker', 'telefon')} value={record.fields.telefon} format="text" />
+        <RecordField label={fieldLabel('handwerker', 'email')} value={record.fields.email} format="email" />
       </RecordSection>
 
       <SatelliteSection
-        title="Ausleihe"
+        title={appLabel('ausleihe')}
         items={ausleiheList.filter(r => extractRecordId(r.fields.handwerker) === record.record_id)}
-        map={r => ({ name: 'Ausleihe', meta: r.fields.ausleihdatum })}
+        map={r => ({ name: displayNameOf('ausleihe', r.fields as Record<string, unknown>) || appLabel('ausleihe'), meta: displayPart(r.fields.ausleihdatum) })}
         onOpen={onOpenAusleihe}
         onAdd={onAddAusleihe}
         getKey={r => r.record_id}
       />
 
       <SatelliteSection
-        title="Reparatur & Wartung"
+        title={appLabel('reparatur_wartung')}
         items={reparaturWartungList.filter(r => extractRecordId(r.fields.handwerker) === record.record_id)}
-        map={r => ({ name: 'Reparatur & Wartung', meta: r.fields.startdatum })}
+        map={r => ({ name: displayNameOf('reparatur_wartung', r.fields as Record<string, unknown>) || appLabel('reparatur_wartung'), meta: displayPart(r.fields.startdatum) })}
         onOpen={onOpenReparaturWartung}
         onAdd={onAddReparaturWartung}
         getKey={r => r.record_id}
       />
 
-      <RecordAttachments appId={APP_IDS.HANDWERKER} recordId={record.record_id} />
+      <RecordAttachments appId={APP_IDS.HANDWERKER} recordId={record.record_id} readOnly={!perms.canWrite('handwerker')} />
     </>
   );
 }

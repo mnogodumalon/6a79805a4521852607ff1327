@@ -41,6 +41,7 @@ import {
   IconCheck,
   IconUsers,
 } from '@tabler/icons-react';
+import { tx } from '@/i18n';
 
 // ─── Overlay union ────────────────────────────────────────────────────────────
 type OverlayItem =
@@ -135,7 +136,7 @@ export default function DashboardOverview() {
       ? { ...w, fields: { ...w.fields, status: { key: newColumn, label: newLabel } } }
       : w
     ));
-    undoToast(`Status: "${newLabel}"`, async () => {
+    undoToast(tx`Status: "${newLabel}"`, async () => {
       setWerkzeuge(ws => ws.map(w => w.record_id === id
         ? { ...w, fields: { ...w.fields, status: prev.fields.status } }
         : w
@@ -161,10 +162,10 @@ export default function DashboardOverview() {
       const wz = werkzeugeMap.get(werkzeugId);
       const prevStatus = wz?.fields.status;
       setWerkzeuge(ws => ws.map(w => w.record_id === werkzeugId
-        ? { ...w, fields: { ...w.fields, status: { key: 'verfuegbar', label: 'Verfügbar' } } }
+        ? { ...w, fields: { ...w.fields, status: { key: 'verfuegbar', label: tx('Verfügbar') } } }
         : w
       ));
-      undoToast(`Rückgabe: ${a.werkzeugName} von ${a.handwerkerName} erfasst`, async () => {
+      undoToast(tx`Rückgabe: ${a.werkzeugName} von ${a.handwerkerName} erfasst`, async () => {
         setAusleihe(list => list.map(r => r.record_id === a.record_id
           ? { ...r, fields: { ...r.fields, tatsaechliches_rueckgabedatum: prev.fields.tatsaechliches_rueckgabedatum } }
           : r
@@ -187,7 +188,7 @@ export default function DashboardOverview() {
         fetchAll();
       }
     } else {
-      undoToast(`Rückgabe: ${a.werkzeugName} von ${a.handwerkerName} erfasst`, async () => {
+      undoToast(tx`Rückgabe: ${a.werkzeugName} von ${a.handwerkerName} erfasst`, async () => {
         setAusleihe(list => list.map(r => r.record_id === a.record_id
           ? { ...r, fields: { ...r.fields, tatsaechliches_rueckgabedatum: prev.fields.tatsaechliches_rueckgabedatum } }
           : r
@@ -205,7 +206,7 @@ export default function DashboardOverview() {
   const handleVorgangAbschliessen = useCallback(async (r: EnrichedReparaturWartung) => {
     const prev = lookupKey(r.fields.status_vorgang);
     setReparaturWartung(list => list.map(v => v.record_id === r.record_id
-      ? { ...v, fields: { ...v.fields, status_vorgang: { key: 'abgeschlossen', label: 'Abgeschlossen' }, tatsaechliches_enddatum: today } }
+      ? { ...v, fields: { ...v.fields, status_vorgang: { key: 'abgeschlossen', label: tx('Abgeschlossen') }, tatsaechliches_enddatum: today } }
       : v
     ));
     // Werkzeug wieder verfügbar
@@ -214,12 +215,12 @@ export default function DashboardOverview() {
       const wz = werkzeugeMap.get(werkzeugId);
       const prevWzStatus = wz?.fields.status;
       setWerkzeuge(ws => ws.map(w => w.record_id === werkzeugId
-        ? { ...w, fields: { ...w.fields, status: { key: 'verfuegbar', label: 'Verfügbar' } } }
+        ? { ...w, fields: { ...w.fields, status: { key: 'verfuegbar', label: tx('Verfügbar') } } }
         : w
       ));
-      undoToast(`${r.fields.vorgangsart?.label ?? 'Vorgang'} abgeschlossen: ${r.werkzeugName}`, async () => {
+      undoToast(`${r.fields.vorgangsart?.label ?? tx('Vorgang')} abgeschlossen: ${r.werkzeugName}`, async () => {
         setReparaturWartung(list => list.map(v => v.record_id === r.record_id
-          ? { ...v, fields: { ...v.fields, status_vorgang: { key: prev ?? 'offen', label: prev ?? 'Offen' } } }
+          ? { ...v, fields: { ...v.fields, status_vorgang: { key: prev ?? 'offen', label: prev ?? tx('Offen') } } }
           : v
         ));
         if (werkzeugId && prevWzStatus) {
@@ -240,9 +241,9 @@ export default function DashboardOverview() {
         fetchAll();
       }
     } else {
-      undoToast(`Vorgang abgeschlossen: ${r.werkzeugName}`, async () => {
+      undoToast(tx`Vorgang abgeschlossen: ${r.werkzeugName}`, async () => {
         setReparaturWartung(list => list.map(v => v.record_id === r.record_id
-          ? { ...v, fields: { ...v.fields, status_vorgang: { key: prev ?? 'offen', label: prev ?? 'Offen' } } }
+          ? { ...v, fields: { ...v.fields, status_vorgang: { key: prev ?? 'offen', label: prev ?? tx('Offen') } } }
           : v
         ));
         await LivingAppsService.updateReparaturWartungEntry(r.record_id, { status_vorgang: prev ?? 'offen' });
@@ -259,19 +260,19 @@ export default function DashboardOverview() {
   const contextLine = useMemo(() => {
     const parts: string[] = [];
     if (ueberfaelligeAusleihen.length > 0) {
-      parts.push(`${ueberfaelligeAusleihen.length} überfällige Ausleihe${ueberfaelligeAusleihen.length > 1 ? 'n' : ''} — ${namen(ueberfaelligeAusleihen.map(a => a.handwerkerName))}`);
+      parts.push(tx`${ueberfaelligeAusleihen.length} überfällige Ausleihe${ueberfaelligeAusleihen.length > 1 ? 'n' : ''} — ${namen(ueberfaelligeAusleihen.map(a => a.handwerkerName))}`);
     }
     if (offeneVorgaenge.length > 0) {
-      parts.push(`${offeneVorgaenge.length} offene${offeneVorgaenge.length > 1 ? ' Vorgänge' : 'r Vorgang'}`);
+      parts.push(`${offeneVorgaenge.length} offene${offeneVorgaenge.length > 1 ? tx(' Vorgänge') : tx('r Vorgang')}`);
     }
     if (parts.length === 0 && aktiveAusleihen.length > 0) {
-      parts.push(`${aktiveAusleihen.length} Werkzeug${aktiveAusleihen.length > 1 ? 'e' : ''} aktuell ausgeliehen — ${namen(aktiveAusleihen.map(a => a.handwerkerName))}`);
+      parts.push(tx`${aktiveAusleihen.length} Werkzeug${aktiveAusleihen.length > 1 ? 'e' : ''} aktuell ausgeliehen — ${namen(aktiveAusleihen.map(a => a.handwerkerName))}`);
     }
     if (parts.length === 0 && werkzeuge.length > 0) {
-      parts.push(`${verfuegbar.length} von ${werkzeuge.length} Werkzeugen verfügbar.`);
+      parts.push(tx`${verfuegbar.length} von ${werkzeuge.length} Werkzeugen verfügbar.`);
     }
     if (parts.length === 0) {
-      return 'Richte dein Werkzeugmanagement ein — leg das erste Werkzeug an.';
+      return tx('Richte dein Werkzeugmanagement ein — leg das erste Werkzeug an.');
     }
     return parts.join(' · ');
   }, [ueberfaelligeAusleihen, offeneVorgaenge, aktiveAusleihen, werkzeuge, verfuegbar]);
@@ -286,15 +287,15 @@ export default function DashboardOverview() {
       <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
         <IconTool size={48} className="text-muted-foreground" stroke={1.5} />
         <div>
-          <h2 className="text-xl font-semibold mb-1">Werkzeugmanagement einrichten</h2>
-          <p className="text-muted-foreground text-sm">Leg dein erstes Werkzeug an, um die Ausleihe und Wartung zu verwalten.</p>
+          <h2 className="text-xl font-semibold mb-1">{tx('Werkzeugmanagement einrichten')}</h2>
+          <p className="text-muted-foreground text-sm">{tx('Leg dein erstes Werkzeug an, um die Ausleihe und Wartung zu verwalten.')}</p>
         </div>
         <button
           className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
           onClick={() => setWerkzeugDialog({ open: true })}
         >
           <IconPlus size={16} />
-          Erstes Werkzeug anlegen
+          {tx('Erstes Werkzeug anlegen')}
         </button>
         <WerkzeugeDialog
           open={werkzeugDialog.open}
@@ -312,13 +313,13 @@ export default function DashboardOverview() {
     <HeroBanner
       icon={<IconAlertTriangle size={18} />}
       action={{
-        label: '✓ Rückgabe erfassen',
+        label: tx('✓ Rückgabe erfassen'),
         onClick: () => handleRueckgabe(ueberfaelligeAusleihen[0]),
       }}
     >
       <b>{namen(ueberfaelligeAusleihen.map(a => a.handwerkerName))}</b>{' '}
-      {ueberfaelligeAusleihen.length === 1 ? 'hat' : 'haben'} noch kein Werkzeug zurückgegeben —{' '}
-      geplant war {formatDate(ueberfaelligeAusleihen[0].fields.geplantes_rueckgabedatum)}.
+      {ueberfaelligeAusleihen.length === 1 ? 'hat' : 'haben'} {tx('noch kein Werkzeug zurückgegeben —')}{' '}
+      {tx('geplant war')} {formatDate(ueberfaelligeAusleihen[0].fields.geplantes_rueckgabedatum)}.
     </HeroBanner>
   ) : undefined;
 
@@ -336,14 +337,14 @@ export default function DashboardOverview() {
             onClick={() => setAusleiheDialog({ open: true })}
           >
             <IconTool size={16} className="shrink-0" />
-            Ausleihe erfassen
+            {tx('Ausleihe erfassen')}
           </button>
           <button
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
             onClick={() => setWerkzeugDialog({ open: true })}
           >
             <IconPlus size={16} className="shrink-0" />
-            Werkzeug anlegen
+            {tx('Werkzeug anlegen')}
           </button>
         </div>
       </div>
@@ -354,25 +355,25 @@ export default function DashboardOverview() {
         kpis={
           <StatStrip>
             <StatStripItem
-              title="Verfügbar"
+              title={tx('Verfügbar')}
               value={verfuegbar.length}
               icon={<IconCheck size={16} />}
               tone={verfuegbar.length > 0 ? 'success' : 'default'}
             />
             <StatStripItem
-              title="Ausgeliehen"
+              title={tx('Ausgeliehen')}
               value={ausgeliehen.length}
               icon={<IconTool size={16} />}
               tone={ausgeliehen.length > 0 ? 'primary' : 'default'}
             />
             <StatStripItem
-              title="In Reparatur / Wartung"
+              title={tx('In Reparatur / Wartung')}
               value={inReparatur.length}
               icon={<IconTool size={16} />}
               tone={inReparatur.length > 0 ? 'warning' : 'default'}
             />
             <StatStripItem
-              title="Handwerker"
+              title={tx('Handwerker')}
               value={handwerker.length}
               icon={<IconUsers size={16} />}
               tone="default"
@@ -396,7 +397,7 @@ export default function DashboardOverview() {
         aside={
           <>
             <WorkList
-              title="Überfällige & aktive Ausleihen"
+              title={tx('Überfällige & aktive Ausleihen')}
               items={aktiveAusleihen
                 .sort((a, b) => {
                   const ag = a.fields.geplantes_rueckgabedatum ?? '9999';
@@ -412,16 +413,16 @@ export default function DashboardOverview() {
                     title: `${a.werkzeugName || '—'} → ${a.handwerkerName || '—'}`,
                     secondLine: (
                       <>
-                        {istUeberfaellig && <span className="font-medium text-destructive">Überfällig</span>}
-                        {istHeuteGeplant && !istUeberfaellig && <span className="font-medium text-warning">Heute fällig</span>}
-                        {!istUeberfaellig && !istHeuteGeplant && <span className="text-muted-foreground">Fällig</span>}
+                        {istUeberfaellig && <span className="font-medium text-destructive">{tx('Überfällig')}</span>}
+                        {istHeuteGeplant && !istUeberfaellig && <span className="font-medium text-warning">{tx('Heute fällig')}</span>}
+                        {!istUeberfaellig && !istHeuteGeplant && <span className="text-muted-foreground">{tx('Fällig')}</span>}
                         {a.fields.geplantes_rueckgabedatum && (
                           <span className="text-muted-foreground"> · {formatDate(a.fields.geplantes_rueckgabedatum)}</span>
                         )}
                       </>
                     ),
                     action: {
-                      label: '✓ Zurück',
+                      label: tx('✓ Zurück'),
                       onClick: () => handleRueckgabe(a),
                     },
                   };
@@ -431,12 +432,12 @@ export default function DashboardOverview() {
                 if (a) overlay.replace({ type: 'ausleihe', record: a });
               }}
               empty={{
-                text: aktiveAusleihen.length === 0 ? 'Keine aktiven Ausleihen — alles zurückgegeben.' : 'Alle angezeigt.',
-                action: { label: 'Ausleihe erfassen', onClick: () => setAusleiheDialog({ open: true }) },
+                text: aktiveAusleihen.length === 0 ? tx('Keine aktiven Ausleihen — alles zurückgegeben.') : tx('Alle angezeigt.'),
+                action: { label: tx('Ausleihe erfassen'), onClick: () => setAusleiheDialog({ open: true }) },
               }}
             />
             <WorkList
-              title="Offene Reparaturen & Wartungen"
+              title={tx('Offene Reparaturen & Wartungen')}
               items={offeneVorgaenge
                 .sort((a, b) => (a.fields.startdatum ?? '').localeCompare(b.fields.startdatum ?? ''))
                 .slice(0, 6)
@@ -452,12 +453,12 @@ export default function DashboardOverview() {
                         <span className="text-muted-foreground"> · {r.handwerkerName}</span>
                       )}
                       {r.fields.startdatum && (
-                        <span className="text-muted-foreground"> · seit {formatDate(r.fields.startdatum)}</span>
+                        <span className="text-muted-foreground"> {tx('· seit')} {formatDate(r.fields.startdatum)}</span>
                       )}
                     </>
                   ),
                   action: {
-                    label: '✓ Abschließen',
+                    label: tx('✓ Abschließen'),
                     onClick: () => handleVorgangAbschliessen(r),
                   },
                 }))}
@@ -466,8 +467,8 @@ export default function DashboardOverview() {
                 if (r) overlay.replace({ type: 'reparaturWartung', record: r });
               }}
               empty={{
-                text: 'Keine offenen Vorgänge — alle Werkzeuge gewartet.',
-                action: { label: 'Vorgang erfassen', onClick: () => setReparaturDialog({ open: true }) },
+                text: tx('Keine offenen Vorgänge — alle Werkzeuge gewartet.'),
+                action: { label: tx('Vorgang erfassen'), onClick: () => setReparaturDialog({ open: true }) },
               }}
             />
           </>
@@ -517,7 +518,7 @@ export default function DashboardOverview() {
                     '→',
                     enrichedAusleihe.find(e => e.record_id === a.record_id)?.handwerkerName ?? '—',
                   ].join(' ')}
-                  subtitle={a.fields.ausleihdatum ? `Ausgeliehen: ${formatDate(a.fields.ausleihdatum)}` : undefined}
+                  subtitle={a.fields.ausleihdatum ? tx`Ausgeliehen: ${formatDate(a.fields.ausleihdatum)}` : undefined}
                 />
                 <AusleiheDetails
                   record={a}
@@ -559,7 +560,7 @@ export default function DashboardOverview() {
               <>
                 <RecordHeader
                   title={[r.fields.vorgangsart?.label, enrichedReparaturWartung.find(e => e.record_id === r.record_id)?.werkzeugName].filter(Boolean).join(': ')}
-                  subtitle={r.fields.startdatum ? `Start: ${formatDate(r.fields.startdatum)}` : undefined}
+                  subtitle={r.fields.startdatum ? tx`Start: ${formatDate(r.fields.startdatum)}` : undefined}
                   badges={r.fields.status_vorgang ? (
                     <span className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary">
                       {r.fields.status_vorgang.label}
@@ -583,7 +584,7 @@ export default function DashboardOverview() {
             const a = top.record;
             const enriched = enrichedAusleihe.find(e => e.record_id === a.record_id);
             if (!a.fields.tatsaechliches_rueckgabedatum && enriched) {
-              return { label: '✓ Rückgabe erfassen', onClick: () => { handleRueckgabe(enriched); overlay.close(); } };
+              return { label: tx('✓ Rückgabe erfassen'), onClick: () => { handleRueckgabe(enriched); overlay.close(); } };
             }
           }
           if (top.type === 'reparaturWartung') {
@@ -591,7 +592,7 @@ export default function DashboardOverview() {
             const enriched = enrichedReparaturWartung.find(e => e.record_id === r.record_id);
             const s = lookupKey(r.fields.status_vorgang);
             if ((s === 'offen' || s === 'in_bearbeitung') && enriched) {
-              return { label: '✓ Vorgang abschließen', onClick: () => { handleVorgangAbschliessen(enriched); overlay.close(); } };
+              return { label: tx('✓ Vorgang abschließen'), onClick: () => { handleVorgangAbschliessen(enriched); overlay.close(); } };
             }
           }
           return undefined;
